@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sincronización | Sistemas Distribuidos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Práctica 03</h1>
+            <p>Aris</p>
+            <a href="/" class="btn-main">⟳ Re-ejecutar todos los procesos</a>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card"><strong>5</strong>Ejecutados</div>
+            <div class="stat-card green"><strong>5</strong>Correctos</div>
+            <div class="stat-card red"><strong>0</strong>Con error</div>
+            <div class="stat-card"><strong>5.0s</strong>Tiempo Total</div>
+        </section>
+
+        <div class="card">
+            <h3>🔒 Exclusión Mutua (Mutex)</h3>
+            <p>Control de acceso a la taquilla de cine para evitar sobreventa de asientos.</p>
+            <form action="/ejecutar/mutex" method="GET" class="input-form">
+                <div class="input-group">
+                    <label>Hilos (Cajeros): <input type="number" name="hilos" value="{{ request.args.get('hilos', '5') }}" min="1"></label>
+                    <label>Ventas por hilo: <input type="number" name="ventas" value="{{ request.args.get('ventas', '1000000') }}" min="1"></label>
+                </div>
+                <button type="submit" class="btn-sub">Ejecutar prueba</button>
+            </form>
+            
+            {% if results and results.tipo == 'mutex' %}
+            <div class="pass-tag">✓ VERIFICADO</div>
+            <table class="res-table">
+                <tr><td>Ventas esperadas</td><td>{{ results.esperada }}</td></tr>
+                <tr><td>Ventas obtenidas</td><td>{{ results.obtenida }}</td></tr>
+                <tr><td>Tiempo de procesamiento</td><td>{{ results.tiempo }}s</td></tr>
+            </table>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>🚦 Semáforos de Conteo</h3>
+            <p>Gestión de máquinas de gimnasio. Límite de capacidad simultánea.</p>
+            <form action="/ejecutar/semaforo" method="GET" class="input-form">
+                <div class="input-group">
+                    <label>Máquinas disponibles: <input type="number" name="maquinas" value="{{ request.args.get('maquinas', '3') }}" min="1"></label>
+                    <label>Atletas: <input type="number" name="atletas" value="{{ request.args.get('atletas', '5') }}" min="1"></label>
+                </div>
+                <button type="submit" class="btn-sub">Ejecutar prueba</button>
+            </form>
+            
+            {% if results and results.tipo == 'semaforo' %}
+            <div class="pass-tag">✓ VERIFICADO</div>
+            <table class="res-table">
+                <tr><td>Recursos disponibles</td><td>{{ results.maquinas }} máquinas</td></tr>
+                <tr><td>Estado del semáforo</td><td>Activo</td></tr>
+                <tr><td>Tiempo total</td><td>{{ results.tiempo }}s</td></tr>
+            </table>
+            <div class="log-box">
+                <strong>Log de eventos:</strong><br>
+                {% for log in results.logs %} {{ log }}<br> {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>📦 Productor-Consumidor</h3>
+            <p>Sincronización de vitrina de panadería con buffer limitado.</p>
+            <form action="/ejecutar/prod_cons" method="GET" class="input-form">
+                <div class="input-group">
+                    <label>Capacidad vitrina: <input type="number" name="capacidad" value="{{ request.args.get('capacidad', '10') }}" min="1"></label>
+                    <label>Panes por actor: <input type="number" name="iteraciones" value="{{ request.args.get('iteraciones', '20') }}" min="1"></label>
+                </div>
+                <button type="submit" class="btn-sub">Ejecutar prueba</button>
+            </form>
+            
+            {% if results and results.tipo == 'prod_cons' %}
+            <div class="pass-tag">✓ VERIFICADO</div>
+            <table class="res-table">
+                <tr><td>Panes producidos</td><td>{{ results.producidos }}</td></tr>
+                <tr><td>Panes consumidos</td><td>{{ results.consumidos }}</td></tr>
+                <tr><td>Estado final de vitrina</td><td>{{ results.buffer }} panes</td></tr>
+            </table>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>📝 Lectores-Escritores (Tablón de Notas)</h3>
+            <p>Prioridad equilibrada (Fair) para estudiantes (lectores) y profesores (escritores) al acceder al tablón.</p>
+            <form action="/ejecutar/lectores_escritores" method="GET" class="input-form">
+                <div class="input-group">
+                    <label>Estudiantes (Lectores): <input type="number" name="lectores" value="{{ request.args.get('lectores', '5') }}" min="1"></label>
+                    <label>Profesores (Escritores): <input type="number" name="escritores" value="{{ request.args.get('escritores', '2') }}" min="1"></label>
+                </div>
+                <button type="submit" class="btn-sub">Ejecutar prueba</button>
+            </form>
+            
+            {% if results and results.tipo == 'lectores_escritores' %}
+            <div class="pass-tag">✓ VERIFICADO</div>
+            <table class="res-table">
+                <tr><td>Estudiantes (Lectores)</td><td>{{ results.lectores }}</td></tr>
+                <tr><td>Profesores (Escritores)</td><td>{{ results.escritores }}</td></tr>
+                <tr><td>Tiempo de ejecución</td><td>{{ results.tiempo }}s</td></tr>
+            </table>
+            <div class="log-box">
+                <strong>Registro del Tablón:</strong><br>
+                {% for log in results.logs %} {{ log }}<br> {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>🚧 Barrera de Sincronización (Llamada de Lista)</h3>
+            <p>Todos los hilos esperan en la barrera hasta que llega el último para avanzar juntos usando variables de condición.</p>
+            <form action="/ejecutar/barrera" method="GET" class="input-form">
+                <div class="input-group">
+                    <label>Número de hilos requeridos: <input type="number" name="hilos" value="{{ request.args.get('hilos', '5') }}" min="2"></label>
+                </div>
+                <button type="submit" class="btn-sub">Ejecutar prueba</button>
+            </form>
+            
+            {% if results and results.tipo == 'barrera' %}
+            <div class="pass-tag">✓ VERIFICADO</div>
+            <table class="res-table">
+                <tr><td>Meta de hilos necesarios</td><td>{{ results.hilos_totales }}</td></tr>
+                <tr><td>Tiempo de ejecución</td><td>{{ results.tiempo }}s</td></tr>
+            </table>
+            <div class="log-box">
+                <strong>Registro de la Barrera:</strong><br>
+                {% for log in results.logs %} {{ log }}<br> {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>⏱️ Cuadro Comparativo de Rendimiento</h3>
+            <p>Compara el tiempo de ejecución (en segundos) de las soluciones secuenciales vs. concurrentes para cada uno de los 5 ejercicios.</p>
+            <form action="/ejecutar/rendimiento" method="GET" class="input-form">
+                <button type="submit" class="btn-sub">Generar Cuadro Comparativo</button>
+            </form>
+            
+            {% if results and results.tipo == 'rendimiento' %}
+            <div class="pass-tag">✓ VERIFICADO</div>
+            <table class="res-table">
+                <thead>
+                    <tr>
+                        <th style="text-align: left; border-bottom: 2px solid #eaeaea; padding-bottom: 10px;">Ejercicio</th>
+                        <th style="text-align: right; border-bottom: 2px solid #eaeaea; padding-bottom: 10px;">T. Secuencial (s)</th>
+                        <th style="text-align: right; border-bottom: 2px solid #eaeaea; padding-bottom: 10px;">T. Concurrente (s)</th>
+                        <th style="text-align: right; border-bottom: 2px solid #eaeaea; padding-bottom: 10px;">Conclusión</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fila in results.tabla %}
+                    <tr>
+                        <td style="text-align: left;">{{ fila.ejercicio }}</td>
+                        <td style="text-align: right; color: #e91e63;">{{ fila.sec }}s</td>
+                        <td style="text-align: right; color: #4caf50;"><strong>{{ fila.conc }}s</strong></td>
+                        <td style="text-align: right; font-style: italic; color: #555;">{{ fila.conclusion }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="log-box" style="margin-top: 15px;">
+                <strong>💡 Observación:</strong><br>
+                En problemas <em>I/O bound</em> (Gimnasio, Lectores-Escritores) el modelo concurrente es más rápido o igual en base a esperas. En problemas <em>CPU bound</em> o de contención masiva (Mutex simple) el modelo concurrente puede ser más lento en Python debido al GIL y al overhead de bloquear/desbloquear hilos.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+/* Paleta de colores basada en Lila.help */
+:root {
+    --lila-main: #b8a2e5; /* Morado claro*/
+    --lila-dark: #8e74c9;
+    --bg-light: #c4a7ff; /* Fondo */
+    --text-dark: #333333;
+    --text-muted: #666666;
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 900px;
+    background: var(--white);
+    margin: 40px 0;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    color: var(--text-dark);
+    font-size: 2.2em;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* Botón principal estilo "Find Help" */
+.btn-main {
+    background-color: var(--lila-main);
+    color: white;
+    padding: 12px 40px;
+    text-decoration: none;
+    border-radius: 50px; /* Redondeado como en la imagen */
+    display: inline-block;
+    margin: 10px 0;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-main:hover {
+    background-color: var(--lila-dark);
+}
+
+/* Grid de estadísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #eee;
+    text-align: center;
+}
+
+.stat-card strong {
+    font-size: 1.8em;
+    display: block;
+    color: var(--lila-dark);
+}
+
+.green strong { color: #4caf50; }
+.red strong { color: #e91e63; }
+
+/* Tarjetas de Ejercicios */
+.card {
+    background: var(--white);
+    border: 1px solid #eee;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: left;
+    border-radius: 15px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--lila-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Botones secundarios redondeados */
+.btn-sub {
+    background: #f0f0f0;
+    color: var(--text-dark);
+    padding: 8px 20px;
+    text-decoration: none;
+    font-size: 0.85em;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.pass-tag {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 4px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    font-size: 0.75em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.res-table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+.res-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--text-muted);
+}
+
+.res-table td:last-child {
+    text-align: right;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.log-box {
+    background: #f4f4f9;
+    color: #444;
+    font-family: 'Courier New', monospace;
+    padding: 15px;
+    margin-top: 15px;
+    font-size: 0.85em;
+    border-radius: 10px;
+    border-left: 4px solid var(--lila-main);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Formularios de entrada */
+.input-form {
+    margin-bottom: 15px;
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #eaeaea;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.input-group input {
+    margin-top: 5px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    width: 120px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--lila-dark);
+}
